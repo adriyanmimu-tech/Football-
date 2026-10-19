@@ -86,6 +86,25 @@ jobs:
           
           echo "Temporary debug keystore verified."
 
+      - name: Create temporary .env.example if missing
+        run: |
+          if [ -f "./.env.example" ]; then
+            echo ".env.example already exists in repository root."
+          else
+            echo "Creating temporary .env.example with empty placeholder properties..."
+            cat << 'EOF' > ./.env.example
+          # Placeholder configuration for Secrets Gradle Plugin
+          GEMINI_API_KEY=
+          EOF
+          fi
+
+          if [ ! -f "./.env.example" ]; then
+            echo "::error::.env.example is missing in repository root."
+            exit 1
+          fi
+
+          echo "Verified that .env.example exists in repository root."
+
       - name: Build debug APK
         run: gradle :app:assembleDebug --stacktrace --no-daemon
 
