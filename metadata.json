@@ -1,0 +1,6 @@
+{
+  "name": "Football Live TV",
+  "description": "Live sports events, football matches, cricket scores, M3U playlist manager, and multi-stream player powered by Media3 ExoPlayer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
